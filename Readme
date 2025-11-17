@@ -1,0 +1,2 @@
+This is a Selenium project to automate the BookMyShow web application. 
+In this project, I am building a robust automation framework with features such as TestNG, Page Object Model (POM), Page Factory, Data-Driven Testing, Reporting, and Logging.
