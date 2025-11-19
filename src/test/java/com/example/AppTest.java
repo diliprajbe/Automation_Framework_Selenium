@@ -29,7 +29,12 @@ public class AppTest extends App {
 		LaunchWebApplication launch = new LaunchWebApplication(driver);
 		launch.loginVerification(testData.get("UserName"));
 		launch.selectEducationCourse("Selenium Java", testData.get("ExpectedResult"));
+		launch.login();
+		
+	
 
+
+		
 	}
 
 }

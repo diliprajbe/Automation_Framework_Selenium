@@ -19,12 +19,17 @@ public class App {
 	public void setUp() throws IOException {
 		ConfigReader.loadConfig();
 		String browser = ConfigReader.getProperty("Browser");
-		WebDriverManager.chromedriver().setup();
+
 		if (browser.equalsIgnoreCase("chrome")) {
+			WebDriverManager.chromedriver().setup();
 			driver = new ChromeDriver();
 		} else if (browser.equalsIgnoreCase("edge")) {
+			WebDriverManager.edgedriver().setup();
 			driver = new EdgeDriver();
+		} else {
+			throw new IllegalArgumentException("Invalid browser name in config: " + browser);
 		}
+
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 	}

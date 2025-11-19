@@ -2,6 +2,8 @@ package com.example;
 
 import java.time.Duration;
 import java.util.List;
+
+import org.apache.hc.client5.http.entity.mime.Header;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -11,7 +13,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import static com.utils.LoggerUtils.Log;
-
+import com.utils.WaitUtils;
 
 public class LaunchWebApplication {
 
@@ -28,22 +30,21 @@ public class LaunchWebApplication {
 
 	@FindBy(xpath = "//header//h2[text()='Complete Selenium WebDriver with Java Bootcamp']")
 	private WebElement coursePageCheckTxt;
-	
+
 	@FindBy(xpath = "//li//a[contains(text(),'Sign In')]")
 	private WebElement SignIn;
-	
+
 	@FindBy(css = "input[id='user[email]']")
 	private WebElement EmailField;
-	
+
 	@FindBy(css = "input[id='user[password]']")
 	private WebElement PasswordField;
-	
+
 	@FindBy(css = "button[type='submit']")
 	private WebElement SubmitButton;
-	
-	
-	
-	
+
+	@FindBy(xpath = "//h2[contains(text(),'Products')]")
+	private WebElement ProductTxt;
 
 	public LaunchWebApplication(WebDriver driver) {
 		this.driver = driver;
@@ -139,8 +140,26 @@ public class LaunchWebApplication {
 		return false;
 	}
 
-	public void Sample() {
-		System.out.println("Created this method for sample");
-		System.out.println("Git to Eclipse - Pull Request");
+	public void login() {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+		try {
+
+			wait.until(ExpectedConditions.elementToBeClickable(SignIn)).click();
+			WaitUtils.waitForPageLoad(driver);
+			wait.until(ExpectedConditions.visibilityOf(EmailField)).sendKeys("dilipraj292001@gmail.com");
+			wait.until(ExpectedConditions.visibilityOf(PasswordField)).sendKeys("Praise@1234");
+			wait.until(ExpectedConditions.elementToBeClickable(SubmitButton)).click();
+			WaitUtils.waitForPageLoad(driver);
+			wait.until(ExpectedConditions.visibilityOf(ProductTxt));
+
+			String actualUrl = driver.getCurrentUrl();
+			Assert.assertTrue(actualUrl.contains("/collections"), "Login failed! URL mismatch.");
+
+		} catch (Exception e) {
+			Log("Exception during login: " + e.getMessage(), driver);
+			Assert.fail("Login test failed due to exception.");
+		}
 	}
+
 }
